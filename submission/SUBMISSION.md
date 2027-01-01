@@ -163,3 +163,5 @@ I worked on the implementation end to end, including agent workflow design, inge
 - Résumé: https://drive.google.com/file/d/1jtFImN5O8BJGEYB1elHsMne3Bjj2A24B/view?usp=sharing
 - LinkedIn: https://www.linkedin.com/in/shreyansh-rajput-121525190/
 - GitHub: https://github.com/shreyansh018
+
+Canonical submission doc (Google Docs): https://docs.google.com/document/d/1Hcy4__Yy-2acnuWq0r0QFlUARdUYGwbk/edit
