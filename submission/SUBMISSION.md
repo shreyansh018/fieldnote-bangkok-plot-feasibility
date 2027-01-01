@@ -70,9 +70,7 @@ I also found that the GFA, floor count and footprint in the AI-generated buildin
 
 ### Transcript links
 
-Initial MCP connection, assignment understanding and first research session: [Transcript 1](https://github.com/shreyansh018/fieldnote-bangkok-plot-feasibility/blob/main/submission/transcript-raw.md)
-Bangkok regulations research and technical planning: (same continuous raw session as Transcript 1 — see link above)
-Research validation and implementation planning: (same continuous raw session as Transcript 1 — see link above)
+Initial MCP connection, assignment understanding, Bangkok regulations research, technical planning and implementation — all in one continuous raw session: [Transcript](https://github.com/shreyansh018/fieldnote-bangkok-plot-feasibility/blob/main/submission/transcript-raw.md)
 
 ## 5. Your setup
 
@@ -92,7 +90,7 @@ I track changes with Git and rely on local runs and browser testing to check tha
 
 ### 3. Roughly how many tokens, or how much money, do you spend a month?
 
-I don't keep a combined token count across providers, so I'd rather give actual spend than an unreliable token estimate. I spend about ₹[INSERT YOUR ACTUAL MONTHLY RANGE] a month on AI tools and APIs.
+I don't keep a combined token count across providers, so I'd rather give actual spend than an unreliable token estimate. I spend about ₹0 a month on AI tools and APIs.
 
 ### 4. What's the most ambitious thing you've built mostly with AI? Add a link. Where did the AI break?
 
