@@ -74,7 +74,8 @@ one line on which parts were yours.
 
 TODO (yours):
 - Who you are (a few lines, past → now):
-- Links: résumé TODO, LinkedIn https://www.linkedin.com/in/shreyansh-rajput-121525190/,
+- Links: résumé https://drive.google.com/file/d/1jtFImN5O8BJGEYB1elHsMne3Bjj2A24B/view?usp=sharing,
+  LinkedIn https://www.linkedin.com/in/shreyansh-rajput-121525190/,
   GitHub https://github.com/shreyansh018, portfolio/personal site TODO (if any):
 - Other projects you want us to see: TODO
 - Anything else (optional): TODO
