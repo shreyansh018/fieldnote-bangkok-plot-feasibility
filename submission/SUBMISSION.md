@@ -5,13 +5,13 @@
 
 ## 1. Live link
 
-TODO (after deployment): paste the public live-tool URL here.
-Local build verified 2027-01-01: `npm run build` passes; app serves on
-`http://localhost:5173` via `npm run dev`.
+https://shreyansh018.github.io/fieldnote-bangkok-plot-feasibility/
+(Deployed from the `gh-pages` branch; build verified locally with
+`npm run build`, and the live page checked 2027-01-01.)
 
 ## 2. Repo
 
-TODO (candidate handling): paste the public repository URL here.
+https://github.com/shreyansh018/fieldnote-bangkok-plot-feasibility
 
 ## 3. One-pager
 
@@ -51,9 +51,9 @@ Note TODO (yours): what did the AI miss, and how did you know it was missing?
 What made you catch it, and how did you research it?
 
 - Raw transcript of the first session (assignment start, research, planning):
-  TODO: host `transcript-raw.md` (exported locally in `submission/`, access key
-  redacted) behind an anyone-with-link URL and paste it here. Add 1–2 further
-  early sessions if you have them.
+  https://github.com/shreyansh018/fieldnote-bangkok-plot-feasibility/blob/main/submission/transcript-raw.md
+  (exported from the session record; the server access key is redacted).
+  Add 1–2 further early sessions if you have them.
 
 ## 5. Your setup
 
