@@ -68,6 +68,12 @@ function App() {
   const [drawing, setDrawing] = useState(false)
   const [showRules, setShowRules] = useState(true)
   const [mapReady, setMapReady] = useState(false)
+  const [showHelp, setShowHelp] = useState(false)
+  const [showParcelTools, setShowParcelTools] = useState(true)
+  const [showZoneNote, setShowZoneNote] = useState(false)
+  const [is3d, setIs3d] = useState(true)
+  const [measureMode, setMeasureMode] = useState(false)
+  const [measurePts, setMeasurePts] = useState<Point[]>([])
   const plotArea = useMemo(() => areaOf(plot), [plot])
   const edgeLengths = useMemo(() => plot.map((point, index) => distanceMeters(point, plot[(index + 1) % plot.length])), [plot])
   const frontage = edgeLengths[roadEdge] || 0
@@ -169,10 +175,11 @@ function App() {
     if (!map) return
     const onClick = (e: maplibregl.MapMouseEvent) => {
       if (drawing) setPlot((p) => [...p, [e.lngLat.lng, e.lngLat.lat]])
+      else if (measureMode) setMeasurePts((p) => (p.length >= 2 ? [[e.lngLat.lng, e.lngLat.lat]] : [...p, [e.lngLat.lng, e.lngLat.lat]]))
     }
     map.on('click', onClick)
     return () => { map.off('click', onClick) }
-  }, [drawing])
+  }, [drawing, measureMode])
 
   const setPreset = (shape: Shape) => {
     setActive(shape)
@@ -210,17 +217,19 @@ function App() {
       </header>
       <div className="workspace">
         <aside className="sidebar">
-          <div className="side-head"><div><span className="eyebrow">SITE PARAMETERS</span><h1>Plot feasibility</h1></div><button className="icon-btn" aria-label="Help"><CircleHelp size={17} /></button></div>
+          <div className="side-head"><div><span className="eyebrow">SITE PARAMETERS</span><h1>Plot feasibility</h1></div><button className="icon-btn" aria-label="Help" aria-expanded={showHelp} onClick={() => setShowHelp(!showHelp)}><CircleHelp size={17} /></button></div>
+          {showHelp && <div className="help-panel"><b>How to use</b><p>Draw the plot boundary on the map, set the public road width and the road-facing edge, then pick a concept. FAR, OSR and MR33 checks update live. Figures are early-stage screening estimates for the assumed ย.10 sample zone — not a permit or legal opinion.</p><button className="text-btn" onClick={() => setShowHelp(false)}>Close</button></div>}
           <div className="location-row"><MapPin size={16} /><div><b>Watthana, Bangkok</b><span>13.7367° N · 100.5660° E</span></div><button className="text-btn" onClick={() => mapRef.current?.flyTo({ center: [100.56595, 13.73672], zoom: 18.4 })}>Locate</button></div>
           <section className="section">
-            <div className="section-title"><span>01</span><h2>Land parcel</h2><button className="icon-btn small" aria-label="Plot options"><SlidersHorizontal size={15} /></button></div>
+            <div className="section-title"><span>01</span><h2>Land parcel</h2><button className="icon-btn small" aria-label="Plot options" aria-expanded={showParcelTools} onClick={() => setShowParcelTools(!showParcelTools)}><SlidersHorizontal size={15} /></button></div>
             <div className="plot-metrics"><div><span>LAND AREA</span><b>{number(plotArea)} <small>m²</small></b></div><div><span>BOUNDARY</span><b>{plot.length} <small>points</small></b></div></div>
-            <div className="draw-tools"><button className={`draw-btn ${drawing ? 'drawing' : ''}`} onClick={toggleDrawing}><MousePointer2 size={15} />{drawing ? 'Finish boundary' : 'Draw boundary'}<span className="key">D</span></button><button className="icon-btn" aria-label="Reset parcel" onClick={reset}><RotateCcw size={15} /></button></div>
+            {showParcelTools && <div className="draw-tools"><button className={`draw-btn ${drawing ? 'drawing' : ''}`} onClick={toggleDrawing}><MousePointer2 size={15} />{drawing ? 'Finish boundary' : 'Draw boundary'}<span className="key">D</span></button><button className="icon-btn" aria-label="Reset parcel" onClick={reset}><RotateCcw size={15} /></button></div>}
             {drawing && <div className="draw-hint">Click the map to place corners. Finish with <button onClick={finishDrawing}>Done drawing</button> · minimum 3 points.</div>}
           </section>
           <section className="section rules-section">
             <button className="section-title title-button" onClick={() => setShowRules(!showRules)}><span>02</span><h2>Planning controls</h2><span className="verified">● 2013 PLAN</span><ChevronDown className={showRules ? '' : 'closed'} size={15} /></button>
-            {showRules && <><div className="zone-banner"><div className="zone-color" /><div><b>ย.10 <span>High-density residential</span></b><small>{zoneInfo}</small></div><button className="text-btn">Change <ChevronDown size={12} /></button></div>
+            {showRules && <><div className="zone-banner"><div className="zone-color" /><div><b>ย.10 <span>High-density residential</span></b><small>{zoneInfo}</small></div><button className="text-btn" aria-expanded={showZoneNote} onClick={() => setShowZoneNote(!showZoneNote)}>Change <ChevronDown size={12} /></button></div>
+            {showZoneNote && <p className="zone-note">Sample zone is fixed to ย.10 for this study. Parcel-level zoning lookup is not included — see “What's still wrong” in the submission doc.</p>}
             <div className="rule-grid">
               <div className="rule-cell"><span>FLOOR AREA RATIO</span><b>8.0 <small>× land area</small></b><div className="bar"><i style={{ width: '83%' }} /></div></div>
               <div className="rule-cell"><span>OPEN SPACE RATIO</span><b>4% <small>of GFA</small></b><div className="bar open"><i style={{ width: '32%' }} /></div></div>
@@ -236,9 +245,10 @@ function App() {
         <section className="main-panel">
           <div className="map-wrap" ref={mapEl} aria-label="Three-dimensional map of Sukhumvit 31, Bangkok">
             <div className="map-chip"><span className="chip-dot" />SUKHUMVIT 31 <span>·</span> WATTHANA</div>
-            <div className="map-tools"><button className="map-tool active" title="3D map"><Layers3 size={16} /></button><button className="map-tool" title="Measure"><Ruler size={16} /></button><button className="map-tool" title="Compass"><Compass size={16} /></button></div>
+            <div className="map-tools"><button className={`map-tool ${is3d ? 'active' : ''}`} title="3D map" aria-label="Toggle 3D map" aria-pressed={is3d} onClick={() => { const next = !is3d; setIs3d(next); mapRef.current?.easeTo({ pitch: next ? 54 : 0, duration: 600 }) }}><Layers3 size={16} /></button><button className={`map-tool ${measureMode ? 'active' : ''}`} title="Measure" aria-label="Measure distance" aria-pressed={measureMode} onClick={() => { setMeasureMode(!measureMode); setMeasurePts([]) }}><Ruler size={16} /></button><button className="map-tool" title="Compass" aria-label="Reset north" onClick={() => mapRef.current?.easeTo({ bearing: 0, duration: 600 })}><Compass size={16} /></button></div>
             <div className="map-legend"><span className="legend-outline" /> Plot boundary <span className="legend-fill" /> Buildable envelope</div>
-            <button className="fullscreen" aria-label="Expand map"><Expand size={15} /></button>
+            {measureMode && <div className="measure-chip"><span>{measurePts.length === 2 ? `${number(distanceMeters(measurePts[0], measurePts[1]))} m` : 'Click two points on the map'}</span><button className="text-btn" onClick={() => setMeasurePts([])}>Clear</button></div>}
+            <button className="fullscreen" aria-label="Expand map" onClick={() => { if (document.fullscreenElement) void document.exitFullscreen(); else void mapEl.current?.parentElement?.requestFullscreen().catch(() => {}) }}><Expand size={15} /></button>
           </div>
           <div className="results">
             <div className="result-heading"><div><span className="eyebrow">MASSING STUDY / 3 SCENARIOS</span><h2>What could fit here?</h2></div><div className="result-meta"><span className="sync"><i /> LIVE MODEL</span><span className="vertical-line" /><span>Built on {new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</span></div></div>
